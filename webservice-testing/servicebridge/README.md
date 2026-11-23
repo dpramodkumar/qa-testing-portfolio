@@ -9,7 +9,7 @@ The objective of ServiceBridge is to demonstrate testing across the complete ser
 
 Business Input ↓ Summary Request ↓ Web Service ↓ Summary Response ↓ Policy / Risk Unit Selection ↓ Detail Request ↓ Web Service ↓ Detail Response ↓ Field Mapping ↓ Business Validation ↓ Claims Application ↓ Claim Processing
 
-esting verifies not only that the service responds successfully, but also that the returned information is complete, correctly mapped, and usable by the downstream business process.
+ ### Testing verifies not only that the service responds successfully, but also that the returned information is complete, correctly mapped, and usable by the downstream business process.
 🔄 High-Level Service Flow
 Phase 1 – Policy Summary Search
 Plain Text
