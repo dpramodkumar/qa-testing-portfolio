@@ -468,36 +468,65 @@ Failed-refresh behavior
 End-to-End Testing
 
 Business Input
+
 ↓
+
 Summary Request / Response
+
 ↓
+
 Policy Selection
+
 ↓
+
 Detail Request / Response
+
 ↓
+
 Field Mapping
+
 ↓
+
 Business Validation
+
 ↓
+
 Claims Application
+
 ↓
+
 Claim Processing
+
 🔍 Key QA Validation Pattern
+
 The central ServiceBridge testing pattern is:
 
 SOURCE DATA
+
 ↓
+
 REQUEST
+
 ↓
+
 WEB SERVICE
+
 ↓
+
 RESPONSE
+
 ↓
+
 MAPPING
+
 ↓
+
 TARGET APPLICATION
+
 ↓
+
 UI / BUSINESS DATA
+
 Expected:
 
 Source Information*
@@ -507,43 +536,81 @@ Source Information*
 Request Information
  
 Response Information
+
 ↓
+
 Approved Mapping Rules
+
 ↓
+
 Target Application Information
+
 🛠️ Testing Skills Demonstrated
+
 Web Service Testing
+
 Request Validation
+
 Response Validation
+
 Field Mapping
+
 Source-to-Target Validation
+
 Data Transformation Testing
+
 Integration Testing
+
 XML / JSON Validation where applicable
+
 Positive Testing
+
 Negative Testing
+
 Business-Rule Validation
+
 Exception Handling
+
 Recovery Testing
+
 Regression Testing
+
 End-to-End Testing
+
 Requirements Traceability
+
 Defect Management
+
 📂 Planned Project Artifacts
+
 This project will include:
+
 Service Architecture
+
 Sanitized Business Requirements
+
 Field Mapping Validation
+
 Web Service Test Plan
+
 Summary Service Testing
+
 Detail Service Testing
+
 Request / Response Validation
+
 Detailed Test Cases
+
 Exception and Recovery Testing
+
 Policy Refresh Testing
+
 Detailed Test Results
+
 Requirements Traceability Matrix
+
 🔒 Portfolio Disclaimer
+
 ServiceBridge and all systems, services, policies, risk units, claims, users, fields, mappings, requests, responses, business rules, inputs, outputs, statuses, test data, expected results, and workflows shown in this project are fictional or generalized.
 The project demonstrates web-service testing, request and response validation, field-level mapping, business-rule validation, exception processing, refresh testing, and end-to-end QA practices.
 No confidential employer, client, claimant, production endpoint, payload, credential, authentication token, certificate, internal hostname, proprietary mapping specification, or proprietary system information is included.
