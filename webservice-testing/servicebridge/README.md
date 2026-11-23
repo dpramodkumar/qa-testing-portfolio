@@ -9,81 +9,148 @@ The objective of ServiceBridge is to demonstrate testing across the complete ser
 
 Business Input ↓ Summary Request ↓ Web Service ↓ Summary Response ↓ Policy / Risk Unit Selection ↓ Detail Request ↓ Web Service ↓ Detail Response ↓ Field Mapping ↓ Business Validation ↓ Claims Application ↓ Claim Processing
 
-* ### Testing verifies not only that the service responds successfully, but also that the returned information is complete, correctly mapped, and usable by the downstream business process.
+Testing verifies not only that the service responds successfully, but also that the returned information is complete, correctly mapped, and usable by the downstream business process.
+
 🔄 High-Level Service Flow
+
 Phase 1 – Policy Summary Search
 
 Claims Application
+
 ↓
+
 Policy Search
+
 ↓
+
 Summary Request
+
 ↓
+
 Policy Service
+
 ↓
+
 Summary Response
+
 ↓
+
 Policy Results
+
 ↓
+
 Risk Unit Selection
+
 Testing validates:
+
 Required request information
+
 Request structure
+
 Response structure
+
 Policy information
+
 Insured information
+
 Policy dates
+
 Policy status
+
 Risk units
+
 Multiple-result handling
+
 No-match behavior
+
 Phase 2 – Policy Detail Retrieval
+
 After the applicable policy and risk unit are selected:
-Plain Text
+
 Selected Policy
+
 ↓
+
 Selected Risk Unit
+
 ↓
+
 Detail Request
+
 ↓
+
 Policy Service
+
 ↓
+
 Detail Response
+
 ↓
+
 Policy Details
+
 ↓
+
 Risk Unit Details
+
 ↓
+
 Coverage / Limits / Deductibles
+
 Testing validates:
+
 Policy identifier
+
 Loss date
+
 Risk-unit identifier
+
 Policy source information
+
 Policy details
+
 Insured information
+
 Risk-unit information
+
 Coverage
+
 Limits
+
 Deductibles
+
 Required response fields
+
 🔀 Field Mapping Validation
+
 A major focus of ServiceBridge is validating that information returned by the web service is correctly mapped into the claims application.
-Plain Text
+
 Service Response Field
+
 ↓
+
 Mapping Rule
+
 ↓
+
 Transformation
+
 ↓
+
 Claims Application Field
+
 ↓
+
 UI / Business Record
+
 Example:
+
 Plain Text
+
 Service Response
+
 policyNumber = PH-200245
- 
+
 ↓
  
 Mapping Specification
@@ -91,31 +158,55 @@ Mapping Specification
 ↓
  
 Claims Application
+
 Policy Number = PH-200245
+
 Testing validates:
+
 Direct mappings
+
 Transformed values
+
 Lookup mappings
+
 Default values
+
 Required fields
+
 Optional fields
+
 Null handling
+
 Field lengths
+
 Data types
+
 Business-rule transformations
+
 ✅ Business Validation
+
 Successful service processing does not automatically mean that the business transaction has passed QA validation.
+
 The complete validation approach is:
-Plain Text
+
 Request Sent
+
 ↓
+
 Response Received
+
 ↓
+
 Required Data Present?
+
 ↓
+
 Mapping Correct?
+
 ↓
+
 Business Rules Valid?
+
 ↓
 Target Application Correct?
 ↓
