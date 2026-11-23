@@ -208,140 +208,265 @@ Mapping Correct?
 Business Rules Valid?
 
 ↓
+
 Target Application Correct?
+
 ↓
+
 Business Process Can Continue?
+
 Testing validates applicable:
+
 Policy dates
+
 Policy status
+
 Insured information
+
 Risk-unit information
+
 Coverage information
+
 Coverage limits
+
 Deductibles
+
 Addresses
+
 Participants
+
 Required business fields
+
 ⚠️ Exception and Recovery Testing
+
 When required service information is missing or invalid, the business process may follow an exception path.
-Plain Text
+
 Service Response
+
 ↓
+
 Business Validation
+
 ↓
+
 Required Information Available?
-/ \
-Yes No
-↓ ↓
+
+/     \
+
+Yes     No
+
+↓         ↓
+
 Continue Exception Processing
+
 ↓
+
 User Review
+
 ↓
+
 Policy Search / Correction
+
 ↓
+
 Continue Processing
+
 Testing validates:
+
 Missing required information
+
 Invalid service data
+
 Exception routing
+
 User recovery
+
 Policy reselection
+
 Corrected processing
+
 Data preservation
+
 🔄 Policy Refresh Testing
+
 ServiceBridge also demonstrates validation of policy information after the original policy has already been associated with a claim.
-Plain Text
+
 Existing Claim
+
 ↓
+
 Existing Policy
+
 ↓
+
 Policy Refresh
+
 ↓
+
 Detail Request
+
 ↓
+
 Policy Service
+
 ↓
+
 Detail Response
+
 ↓
+
 Validate Mapping
+
 ↓
+
 Update Existing Policy Data
+
 Testing validates:
+
 Successful refresh
+
 Updated policy information
+
 Mapping after refresh
+
 Existing-record updates
+
 Failed refresh behavior
+
 Preservation of existing valid information
+
 Processing/audit history
+
 📥 Intake Integration Testing
+
 The project also includes policy information received through a fictional intake process.
+
 Valid policy data
-Plain Text
+
 Intake
+
 ↓
+
 Policy Information
+
 ↓
+
 Service Processing
+
 ↓
+
 Policy Validation
+
 ↓
+
 Claim Processing
+
 Invalid or missing policy data
-Plain Text
+
 Intake
+
 ↓
+
 Invalid / Missing Policy
+
 ↓
+
 Exception Processing
+
 ↓
+
 Policy Search
+
 ↓
+
 Correction
+
 ↓
+
 Continue Claim Processing
+
 🧪 Testing Areas
+
 ServiceBridge demonstrates:
+
 Web Service Testing
+
 Request validation
+
 Response validation
+
 Summary service testing
+
 Detail service testing
+
 Positive service testing
+
 Negative service testing
+
 Error-response validation
+
 Data Mapping Testing
+
 Request field mapping
+
 Response field mapping
+
 Source-to-target validation
+
 Transformation validation
+
 Lookup validation
+
 Default-value validation
+
 Null handling
+
 Application Validation
+
 Policy information
+
 Insured information
+
 Risk units
+
 Coverage
+
 Limits
+
 Deductibles
+
 Application UI validation
+
 Business-data persistence
+
 Exception Testing
+
 Missing required fields
+
 Invalid values
+
 Incomplete responses
+
 Exception routing
+
 User correction
+
 Recovery and reprocessing
+
 Refresh Testing
+
 Existing-policy refresh
+
 Updated response validation
+
 Mapping validation
+
 Existing-record update
+
 Failed-refresh behavior
+
 End-to-End Testing
-Plain Text
+
 Business Input
 ↓
 Summary Request / Response
@@ -359,7 +484,7 @@ Claims Application
 Claim Processing
 🔍 Key QA Validation Pattern
 The central ServiceBridge testing pattern is:
-Plain Text
+
 SOURCE DATA
 ↓
 REQUEST
@@ -374,9 +499,11 @@ TARGET APPLICATION
 ↓
 UI / BUSINESS DATA
 Expected:
-Plain Text
+
 Source Information*
+
 =
+
 Request Information
  
 Response Information
