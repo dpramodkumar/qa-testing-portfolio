@@ -28,73 +28,295 @@ The complete claim lifecycle operates successfully.
 🏗️ Fictional System Architecture
 
 Phase 1 – Policy Data Integration
-External Policy Provider ↓ Policy Feed ↓ Secure File Gateway ↓ Informatica PowerCenter ↓ Oracle Landing Tables ↓ Data Transformation ↓ Staging Tables ↓ Validation ↙ ↘ Invalid Valid ↓ ↓ Error Log Integration Tables ↓ Insert / Update ↓ Policy Repository
+
+External Policy Provider
+
+↓ 
+
+Policy Feed 
+
+↓ 
+
+Secure File Gateway 
+
+↓ 
+
+Informatica PowerCenter
+
+↓ 
+
+Oracle Landing Tables 
+
+↓ 
+
+Data Transformation 
+
+↓ 
+
+Staging Tables 
+
+↓ 
+
+Validation 
+
+↙                 ↘ 
+
+Invalid Valid     Error Log Integration Tables
+
+↓                        
+
+Insert / Update 
+
+↓ 
+
+Policy Repository
 
 Phase 2 – Policy Service Integration
-IncidentHub ↓ Policy Search Request ↓ Policy Search Service ↓ PolicyHub Repository ↓ Policy Search Response ↓ Policy / Risk Unit Selection ↓ Incident Processing
+
+IncidentHub 
+
+↓ 
+
+Policy Search Request 
+
+↓ 
+
+Policy Search Service 
+
+↓ 
+
+PolicyHub Repository 
+
+↓ 
+
+Policy Search Response 
+
+↓ 
+
+Policy / Risk Unit Selection 
+
+↓ 
+
+Incident Processing
 
 Phase 3 – Claims Integration
-IncidentHub ↓ ClaimCore ↓ Policy Revalidation ↓ Policy Search Service ↓ PolicyHub Repository ↓ Policy Details Returned ↓ Incident Converted to Claim
+
+IncidentHub 
+
+↓ 
+
+ClaimCore 
+
+↓ 
+
+Policy Revalidation 
+
+↓ 
+
+Policy Search Service 
+
+↓ 
+
+PolicyHub Repository 
+
+↓ 
+
+Policy Details Returned 
+
+↓ 
+
+Incident Converted to Claim
 
 Phase 4 – Complete Business Lifecycle
-Policy Feed ↓ Informatica Processing ↓ Oracle Validation ↓ PolicyHub Repository ↓ Incident Creation ↓ Policy Search ↓ Policy Selection ↓ Incident Sent to ClaimCore ↓ Policy Revalidation ↓ Incident Converted to Claim ↓ Reserve Creation ↓ Payment Processing ↓ Claim Closure
+
+Policy Feed 
+
+↓ 
+
+Informatica Processing 
+
+↓ 
+
+Oracle Validation 
+
+↓ 
+
+PolicyHub Repository 
+
+↓ 
+
+Incident Creation 
+
+↓ 
+
+Policy Search 
+
+↓ 
+
+Policy Selection 
+
+↓ 
+
+Incident Sent to ClaimCore 
+
+↓ 
+
+Policy Revalidation 
+
+↓ 
+
+Incident Converted to Claim 
+
+↓ 
+
+Reserve Creation 
+
+↓ 
+
+Payment Processing 
+
+↓ 
+
+Claim Closure
 
 🧪 Testing Areas
 
 ETL Testing
+
 Source file validation
+
 Informatica workflow validation
+
 Record-count reconciliation
+
 Source-to-target validation
+
 Transformation-rule validation
+
 Required-field validation
+
 Duplicate-record validation
+
 Insert and update processing
+
 Reject and error processing
+
 Database Testing
+
 Oracle database validation
+
 SQL query validation
+
 Landing-table validation
+
 Staging-table validation
+
 Target-table validation
+
 Source-to-target reconciliation
+
 Data integrity validation
+
 Integration Testing
+
 Application-to-service integration
+
 Policy Search Service validation
+
 Request and response validation
+
 Cross-application data validation
+
 Policy and risk-unit validation
+
 Error and exception handling
+
 Functional Testing
+
 Incident creation
+
 Policy search
+
 Policy selection
+
 Policy revalidation
+
 Incident-to-claim conversion
+
 Reserve creation
+
 Payment processing
+
 Claim closure
+
 End-to-End Testing
+
 The end-to-end test validates the complete lifecycle:
 
-Policy Feed ↓ ETL ↓ Policy Repository ↓ Incident ↓ Policy Search ↓ Claims Application ↓ Claim ↓ Reserve ↓ Payment ↓ Claim Closure
+Policy Feed 
+
+↓ 
+
+ETL 
+
+↓ 
+
+Policy Repository 
+
+↓ 
+
+Incident 
+
+↓ 
+
+Policy Search 
+
+↓ 
+
+Claims Application 
+
+↓ 
+
+Claim 
+
+↓ 
+
+Reserve 
+
+↓ 
+
+Payment 
+
+↓ 
+
+Claim Closure
 
 The objective is to verify that the same fictional policy information remains accurate and available throughout the complete business workflow.
 
 🛠️ Tools & Technologies
 
 Informatica PowerCenter
+
 Oracle Database
+
 Toad for Oracle
+
 SQL
+
 XML
+
 File-Based Data Integration
+
 Service / API Testing
+
 Database Validation
+
 ETL Testing
+
 Manual Functional Testing
+
 Integration Testing
+
 End-to-End Testing
 
 📂 Project Artifacts
@@ -102,17 +324,29 @@ End-to-End Testing
 This portfolio project will include:
 
 Sanitized Business Requirements
+
 System Architecture
+
 End-to-End Data Flow
+
 Source-to-Target Mapping
+
 QA Test Plan
+
 ETL Test Scenarios
+
 Detailed Test Cases
+
 SQL Validation Examples
+
 Service Integration Test Cases
+
 End-to-End Lifecycle Testing
+
 Test Results
+
 Sample Defects
+
 Requirements Traceability Matrix
 
 🔒 Portfolio Disclaimer
