@@ -1,62 +1,109 @@
 ReferralConnect Detailed Test Results
+
 Bidirectional API, SSO, and Referral Integration
+
 Project: ReferralConnect
+
 Applications: IntakeConnect, ClaimCore, ReferralHub
+
 Environment: QA Environment
+
 Execution Cycle: QA Cycle 1
+
 Testing Type: API / Integration / SSO / Functional / End-to-End
+
 Project Type: Fictional Portfolio Project
 
 1. Purpose
+   
 This document contains synthetic execution results for the fictional ReferralConnect project.
 
 The results demonstrate QA execution across:
 
 Existing referral retrieval
+
 Incident integration
+
 Incident-to-claim conversion
+
 Single Sign-On
+
 New referral creation
+
 ReferralHub-to-ClaimCore integration
+
 API-to-UI reconciliation
+
 Examiner synchronization
+
 Referral-status synchronization
+
 Duplicate prevention
+
 Negative integration testing
+
 End-to-end lifecycle testing
+
 All execution results and business data are fictional and created for portfolio demonstration.
 
 2. Execution Status Definitions
+
 Status	Definition
+
 Pass	Actual result matched expected behavior
+
 Fail	Actual result did not fully meet expected behavior
+
 Blocked	Test could not complete because a dependency was unavailable
+
 Not Executed	Planned test was not executed in this synthetic cycle
+
 3. Overall Execution Summary
+
 Status	Count
+
 Pass	19
+
 Fail	2
+
 Blocked	1
+
 Not Executed	1
+
 Total	23
+
 Overall Result
+
 The synthetic execution cycle successfully validated the primary bidirectional referral integration workflow.
 
 Core functionality demonstrated:
 
 Existing referral retrieval
+
 Incident/referral mapping
+
 Incident-to-claim conversion
+
 Referral display in ClaimCore
+
 Authorized SSO
+
 User/claim/referral context
+
 New referral integration
+
 Referral field mapping
+
 API-to-UI reconciliation
+
 Examiner synchronization
+
 Status synchronization
+
 Duplicate prevention
+
 Cross-application data consistency
+
 Two fictional defects were identified.
 
 One availability scenario was blocked.
@@ -66,221 +113,373 @@ One controlled failure-path scenario was not executed.
 Blocked and unexecuted scenarios were not represented as successful tests.
 
 4. Existing Referral Retrieval Results
+
 RC-ER-001 – Retrieve Existing Referral During Intake
+
 Test Case: RC-TC-001
+
 Status: PASS
 
 Test Data
-Incident:
-INC-40001
 
-Referral:
-REF-70001
+Incident: INC-40001
+
+Referral:REF-70001
 
 Actual Result
+
 IntakeConnect successfully initiated the applicable referral search.
+
 ReferralHub returned REF-70001.
+
 The referral identifier and applicable referral information matched the synthetic ReferralHub record.
+
 REF-70001 was associated with INC-40001.
+
 The referral remained available after reopening the incident.
+
 Expected vs Actual
+
 Actual behavior matched the expected result.
+
 Defect
+
 None
+
 RC-ER-002 – No Existing Referral Found
+
 Test Case: RC-TC-002
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 Referral search completed without finding a matching referral.
+
 No unrelated referral was associated with the incident.
+
 The existing incident information remained intact.
+
 Defect
+
 None
+
 RC-ER-003 – Invalid Referral Search Request
+
 Test Case: RC-TC-003
- Status: PASS
+
+Status: PASS
+
 Test Condition
+
 One required synthetic search value was omitted.
+
 Actual Result
+
 The request was not processed as a valid referral match.
+
 Validation information was returned.
+
 No referral was incorrectly associated with the incident.
+
 Defect
+
 None
+
 5. IntakeConnect-to-ClaimCore Results
+
 RC-ER-004 – Send Incident and Referral to ClaimCore
+
 Test Case: RC-TC-004
- Status: PASS
+
+Status: PASS
+
 Test Data
-Plain Text
-Incident:
-INC-40001
+
+Incident:INC-40001
  
-Referral:
-REF-70001
+Referral:REF-70001
+
 Actual Result
+
 IntakeConnect successfully transmitted the applicable incident and referral information.
+
 ClaimCore received:
-Plain Text
-Incident:
-INC-40001
+
+Incident:INC-40001
  
-Referral:
-REF-70001
+Referral:REF-70001
+
 Representative mapped values matched between the source and target applications.
+
 Defect
+
 None
+
 RC-ER-005 – Intake Integration Failure
+
 Test Case: RC-TC-005
- Status: NOT EXECUTED
+
+Status: NOT EXECUTED
+
 Reason
+
 The controlled IntakeConnect-to-ClaimCore integration failure condition was not simulated during this synthetic portfolio execution cycle.
+
 Result
+
 No Pass or Fail conclusion was recorded.
+
 Defect
+
 None
+
 6. Incident-to-Claim Conversion Results
+
 RC-ER-006 – Convert Incident with Existing Referral
+
 Test Case: RC-TC-006
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 INC-40001 successfully converted into a claim.
+
 The resulting synthetic claim was:
-Plain Text
+
 CLM-50001
+
 REF-70001 remained associated with the resulting claim.
+
 The referral appeared in the ClaimCore UI and persisted after the claim was reopened.
+
 Defect
+
 None
+
 RC-ER-007 – Duplicate Referral Prevention During Conversion
+
 Test Case: RC-TC-007
- Status: PASS
+
+Status: PASS
+
 Results
+
 Before:
-Plain Text
+
 REF-70001 Count = 1
+
 After incident-to-claim conversion:
-Plain Text
+
 REF-70001 Count = 1
+
 Actual Result
+
 Claim conversion did not create an unintended duplicate.
+
 Defect
+
 None
+
 7. SSO Execution Results
+
 RC-SSO-ER-001 – Authorized SSO
+
 Test Case: RC-SSO-TC-001
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 Authorized user successfully initiated SSO from ClaimCore to ReferralHub.
+
 ReferralHub opened without requiring an unnecessary second interactive login.
+
 Applicable ReferralHub functionality was available.
+
 Defect
+
 None
+
 RC-SSO-ER-002 – User Context
+
 Test Case: RC-SSO-TC-002
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 ReferralHub displayed the applicable authorized user context.
+
 No unintended elevated functionality was observed.
+
 Defect
+
 None
+
 RC-SSO-ER-003 – Claim Context
+
 Test Case: RC-SSO-TC-003
- Status: PASS
+
+Status: PASS
+
 Expected
-Plain Text
+
 CLM-50001
+
 Actual
-Plain Text
+
 CLM-50001
+
 Result
+
 Claim context matched successfully.
+
 Defect
+
 None
+
 RC-SSO-ER-004 – Referral Context
+
 Test Case: RC-SSO-TC-004
- Status: PASS
+
+Status: PASS
+
 Expected
-Plain Text
+
 REF-70001
+
 Actual
-Plain Text
+
 REF-70001
+
 Result
+
 ReferralHub opened the expected referral context.
+
 Defect
+
 None
+
 RC-SSO-ER-005 – Unauthorized SSO
+
 Test Case: RC-SSO-TC-006
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 The unauthorized synthetic user was prevented from accessing restricted ReferralHub functionality.
+
 Restricted referral information was not exposed.
+
 Defect
+
 None
+
 RC-SSO-ER-006 – Cross-Claim Context
+
 Test Case: RC-SSO-TC-005
- Status: FAIL
+
+Status: FAIL
+
 Test Sequence
+
 First navigation:
-Plain Text
+
 CLM-50001
+
 ↓
+
 REF-70001
+
 Second navigation:
-Plain Text
+
 CLM-50002
+
 ↓
+
 REF-70003
+
 Expected Result
+
 The second SSO navigation should open:
-Plain Text
+
 CLM-50002
+
 REF-70003
  
 Actual Result
+
 ReferralHub loaded the correct claim context:
-Plain Text
+
 CLM-50002
+
 but initially displayed the previously accessed referral:
-Plain Text
+
 REF-70001
+
 instead of:
-Plain Text
+
 REF-70003
+
 Refreshing the referral context displayed REF-70003.
+
 Result
+
 FAIL
+
 Defect
-Plain Text
+
 RC-DEF-001
+
 Severity
+
 High
+
 8. New Referral Integration Results
+
 RC-ER-008 – Create New Referral
+
 Test Case: RC-TC-011
- Status: PASS
+
+Status: PASS
+
 Test Data
-Plain Text
-Claim:
-CLM-50001
+
+Claim:CLM-50001
  
-New Referral:
-REF-70002
+New Referral:REF-70002
+
 Actual Result
+
 REF-70002 was successfully created in ReferralHub.
+
 Required synthetic referral information was saved.
+
 CLM-50001 remained associated with the referral.
+
 Defect
+
 None
+
 RC-ER-009 – Send New Referral to ClaimCore
+
 Test Case: RC-TC-012
- Status: PASS
+
+Status: PASS
+
 Actual Result
+
 Creating REF-70002 triggered the applicable integration.
+
 ClaimCore received the expected claim and referral identifiers.
+
 REF-70002 was associated with CLM-50001.
+
 Defect
+
 None
 RC-ER-010 – API-to-UI Referral Reconciliation
 Test Case: RC-TC-013
