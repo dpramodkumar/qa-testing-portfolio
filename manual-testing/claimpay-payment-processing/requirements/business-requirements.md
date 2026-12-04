@@ -9,13 +9,21 @@ This document defines the fictional business requirements for the ClaimPay Speci
 The requirements will be used to support:
 
 Business workflow analysis
+
 Test planning
+
 Test scenario development
+
 Detailed test case design
+
 Requirements traceability
+
 Test execution
+
 Defect reporting
+
 Regression testing
+
 Test closure reporting
 
 2. Project Overview
@@ -37,30 +45,51 @@ Certain payment categories represent organization-funded obligations and should 
 The enhanced process must:
 
 Identify qualifying special-payment transaction codes.
+
 Route qualifying payments through a Corporate Funding Account.
+
 Create a related offset recovery transaction.
+
 Maintain the relationship between the original payment and recovery.
+
 Apply appropriate controls for voids, refunds, edits, and payment moves.
+
 Preserve the existing behavior for nonqualifying payments.
 
 4. Definitions
 
 Term	Definition
+
 ClaimPay	Fictional claims payment management application
+
 Customer Funding Account	Standard account used to fund customer claim payments
+
 Corporate Funding Account	Dedicated fictional account used for qualifying special payments
+
 Special Payment	A payment created with a qualifying special-payment transaction code
+
 Standard Payment	A payment created with a nonqualifying transaction code
+
 Offset Recovery	A related recovery transaction created to offset a qualifying special payment
+
 Provisional Claim	A temporary claim record that has not completed the full claim-creation process
+
 Converted Claim	A standard claim created from a provisional claim
+
 Payment Allocation	A financial distribution assigned to a payment
+
 Configuration Administrator	Authorized user who manages feature settings
+
 Payment Specialist	Authorized user who creates and processes payments
+
 Payment Operations Analyst	Authorized user who handles approved payment changes and moves
+
 Scheduled Status	Payment created but not fully processed
+
 Processed Status	Payment successfully completed by the payment-processing workflow
+
 Recovery Status	Status assigned to an offset recovery transaction
+
 Hold Status	Payment awaiting review or authorization
 
 5. Fictional Transaction Codes
@@ -70,24 +99,35 @@ The following fictional transaction codes are used only for this portfolio proje
 5.1 Qualifying Special-Payment Codes
 
 Transaction Code	Description
+
 SP-110	Special Indemnity Adjustment
+
 SP-220	Special Medical Adjustment
+
 SP-330	Provider Interest Adjustment
+
 SP-440	Regulatory Interest Adjustment
+
 SP-550	General Special Adjustment
 
 5.2 Offset Recovery Codes
 
 Original Transaction Code	Offset Recovery Code	Recovery Description
+
 SP-110	RC-710	Indemnity Offset Recovery
+
 SP-220	RC-720	Medical Offset Recovery
+
 SP-330	RC-730	Expense Offset Recovery
+
 SP-440	RC-730	Expense Offset Recovery
+
 SP-550	RC-730	Expense Offset Recovery
 
 5.3 Nonqualifying Code
 
 Transaction Code	Description
+
 ST-600	Standard Customer Adjustment
 
 6. Functional Requirements
@@ -95,230 +135,301 @@ ST-600	Standard Customer Adjustment
 6.1 Feature Configuration
 
 CP-REQ-001 — Global Feature Configuration
+
 The system shall provide a configuration setting that controls whether special-payment processing is enabled.
 
 CP-REQ-002 — Business-Unit Configuration
+
 The system shall allow special-payment processing to be enabled or disabled for an eligible business unit.
 
 CP-REQ-003 — Customer Configuration
+
 The system shall allow special-payment processing to be enabled or disabled for an eligible customer account.
 
 CP-REQ-004 — Configuration Precedence
+
 When customer-level special-payment processing is disabled, the system shall use the standard payment process for that customer, even if the feature is enabled at a broader level.
 
 CP-REQ-005 — Authorized Configuration Access
+
 Only a user with the Configuration Administrator role shall be allowed to change special-payment settings.
 
 CP-REQ-006 — Restricted Configuration Access
+
 A Payment Specialist shall not be allowed to enable or disable special-payment processing.
 
 CP-REQ-007 — Configuration Persistence
+
 A saved configuration change shall remain effective after the user exits and reopens the configuration area.
 
 6.2 Special-Payment Identification
 
 CP-REQ-008 — Qualifying Transaction Identification
+
 The system shall identify a payment as a Special Payment when the payment uses one of the configured qualifying transaction codes.
 
 CP-REQ-009 — Nonqualifying Transaction Identification
+
 A payment created with a transaction code that is not configured as a qualifying special-payment code shall continue through the standard payment process.
 
 CP-REQ-010 — Supported Claim Categories
+
 Special-payment processing shall apply consistently to all supported claim categories included in the fictional project scope.
 
 CP-REQ-011 — Standard and Provisional Claims
+
 Special-payment processing shall apply to both standard claims and provisional claims.
 
 6.3 Funding Account Assignment
 
 CP-REQ-012 — Initial Account Display
+
 When a user begins creating a Special Payment, the payment-entry screen may initially display the Customer Funding Account.
 
 CP-REQ-013 — Corporate Funding Assignment
+
 When an eligible Special Payment is successfully saved, the system shall assign the Corporate Funding Account to the payment.
 
 CP-REQ-014 — Configured Corporate Account
+
 The Corporate Funding Account used by the special-payment process shall be obtained from an authorized system configuration.
 
 CP-REQ-015 — Nonqualifying Payment Account
+
 A payment created with a nonqualifying transaction code shall remain associated with the appropriate Customer Funding Account.
 
 CP-REQ-016 — Disabled-Feature Behavior
+
 When special-payment processing is disabled for the applicable customer or business unit, a payment shall remain associated with the Customer Funding Account.
 
 CP-REQ-017 — Payment History Display
+
 The payment-history area shall display the funding account associated with the saved payment.
 
 6.4 Offset Recovery Creation
 
 CP-REQ-018 — Automatic Offset Recovery
+
 After a qualifying Special Payment is successfully processed through the Corporate Funding Account, the system shall automatically create an Offset Recovery.
 
 CP-REQ-019 — Recovery-Code Mapping
+
 The Offset Recovery shall use the recovery code mapped to the original Special Payment transaction code.
 
 CP-REQ-020 — Separate Recovery Transaction
+
 The Offset Recovery shall be created as a separate transaction rather than as an additional allocation on the original payment.
 
 CP-REQ-021 — Recovery Payment Type
+
 The system shall identify the Offset Recovery as a recovery transaction.
 
 CP-REQ-022 — Recovery Funding Source
+
 The Offset Recovery shall use the configured recovery funding source.
 
 CP-REQ-023 — Recovery Organization
+
 The Offset Recovery shall be assigned to the configured fictional recovery organization.
 
 CP-REQ-024 — Original and Recovery Relationship
+
 The system shall maintain a relationship between the original Special Payment and the related Offset Recovery.
 
 CP-REQ-025 — Financial Offset
+
 The Offset Recovery amount shall offset the applicable amount of the original Special Payment.
 
 CP-REQ-026 — Transaction Reference
+
 The Offset Recovery shall retain the appropriate transaction reference associated with the original Special Payment.
 
 CP-REQ-027 — No Recovery for Standard Payment
+
 The system shall not create an Offset Recovery for a payment created with a nonqualifying transaction code.
 
 6.5 Payment Processing and Holds
 
 CP-REQ-028 — Special-Payment Review
+
 A Special Payment requiring additional review shall be placed into the applicable review or hold workflow.
 
 CP-REQ-029 — Required Special-Payment Information
+
 When required by the qualifying transaction code, the user shall provide:
 
 A reason for the Special Payment
+
 The date of the event that caused the Special Payment
 
 CP-REQ-030 — Missing Required Information
+
 The system shall prevent completion of a Special Payment when mandatory special-payment information is missing.
 
 CP-REQ-031 — Payment Authority
+
 When a payment exceeds the user's payment authority, the system shall place the payment on hold and display an appropriate message.
 
 CP-REQ-032 — Hold Release Security
+
 A user without sufficient authorization shall not be allowed to release a payment hold requiring a higher approval level.
 
 CP-REQ-033 — Authorized Hold Release
+
 An authorized reviewer shall be allowed to release an eligible payment from hold.
 
 6.6 Allocation Restrictions
 
 CP-REQ-034 — Single Special-Payment Allocation
+
 A Special Payment shall contain only one payment allocation.
 
 CP-REQ-035 — Additional Allocation Restriction
+
 The system shall prevent the user from adding another allocation when the payment already contains a qualifying Special Payment allocation.
 
 CP-REQ-036 — Special Allocation on Existing Payment
+
 The system shall prevent the user from adding a qualifying Special Payment allocation to a payment that already contains another allocation.
 
 CP-REQ-037 — Allocation Validation Message
+
 When an additional allocation is not permitted, the system shall display a message explaining that the Special Payment must be created separately.
 
 CP-REQ-038 — Standard Multiple Allocations
+
 The system shall continue to allow multiple allocations when all allocations use eligible nonqualifying transaction codes.
 
 6.7 Transaction-Code Controls
 
 CP-REQ-039 — Scheduled Special-to-Standard Change
+
 The system shall prevent a user from directly changing a scheduled Special Payment transaction code to a standard transaction code.
 
 CP-REQ-040 — Scheduled Standard-to-Special Change
+
 The system shall prevent a user from directly changing a scheduled standard transaction code to a qualifying Special Payment transaction code.
 
 CP-REQ-041 — Scheduled Special-to-Special Change
+
 The system shall prevent a user from directly changing one scheduled Special Payment transaction code to another qualifying Special Payment transaction code.
 
 CP-REQ-042 — Recovery-Code Change Restriction
+
 The system shall prevent direct changes to the transaction code of an automatically created Offset Recovery.
 
 CP-REQ-043 — Code-Change Validation
+
 When a prohibited transaction-code change is attempted, the system shall display an appropriate validation message.
 
 CP-REQ-044 — Processed Payment Change Request
+
 An authorized user shall be allowed to submit a formal transaction-code change request for an eligible processed payment.
 
 CP-REQ-045 — Change-Request Review
+
 A Payment Operations Analyst shall be allowed to review and complete an eligible transaction-code change request.
 
 CP-REQ-046 — Linked-Recovery Warning
+
 When a requested transaction-code change may affect the relationship between a Special Payment and its Offset Recovery, the system shall display a warning before the change is completed.
 
 CP-REQ-047 — Direct-Edit Restriction
+
 The system shall prevent users from bypassing the approved change-request workflow by editing an eligible processed Special Payment directly.
 
 6.8 Void Processing
 
 CP-REQ-048 — Void Special Payment
+
 An authorized user shall be allowed to void an eligible Special Payment.
 
 CP-REQ-049 — Void Related Recovery
+
 When a Special Payment is voided, the system shall also void the related Offset Recovery.
 
 CP-REQ-050 — Void Activity Note
+
 When a Special Payment and related Offset Recovery are voided, the system shall create a claim activity note.
 
 CP-REQ-051 — Void Note Details
+
 The void activity note shall include:
 
 Original transaction date
+
 Payee or recipient
+
 Original payment amount
+
 Void date
+
 Confirmation that the related Offset Recovery was voided
 
 CP-REQ-052 — Standard-Process Void
+
 When a qualifying transaction was originally processed through the Customer Funding Account, the system shall follow the applicable standard-process void workflow.
 
 CP-REQ-053 — Void Notification
+
 When required by the standard-process workflow, the system shall create a notification containing relevant transaction and claim information.
 
 6.9 Refund Processing
 
 CP-REQ-054 — Special-Payment Refund
+
 An authorized user shall be allowed to create an eligible refund using a qualifying Special Payment transaction code.
 
 CP-REQ-055 — Refund Funding Assignment
+
 When special-payment processing is enabled, a refund using a qualifying transaction code shall be assigned to the Corporate Funding Account.
 
 CP-REQ-056 — Disabled Refund Behavior
+
 When special-payment processing is disabled, the refund shall follow the standard Customer Funding Account process.
 
 CP-REQ-057 — Refund History
+
 The payment-history area shall display the funding account used for the refund.
 
 CP-REQ-058 — Refund Validation
+
 The system shall apply the configured payment and transaction-code validations to the refund.
 
 6.10 Payment Upload
 
 CP-REQ-059 — Uploaded Special Payments
+
 The payment-upload process shall identify transactions containing qualifying Special Payment codes.
 
 CP-REQ-060 — Uploaded Allocation Separation
+
 When an uploaded file contains qualifying and nonqualifying allocations, each qualifying Special Payment allocation shall be created as a separate payment.
 
 CP-REQ-061 — Uploaded Standard Allocations
+
 Eligible nonqualifying allocations may remain grouped according to the standard upload process.
 
 CP-REQ-062 — Uploaded Funding Assignment
+
 An uploaded qualifying Special Payment shall use the Corporate Funding Account when the feature is enabled.
 
 CP-REQ-063 — Upload Result
+
 The upload process shall provide a final status indicating whether the uploaded payment records were processed successfully or failed validation.
 
 6.11 Provisional-Claim Processing
 
 CP-REQ-064 — Provisional Special Payment
+
 The system shall allow an authorized user to create an eligible Special Payment on a provisional claim.
 
 CP-REQ-065 — Provisional Offset Recovery
+
 The system shall create the related Offset Recovery for an eligible Special Payment created on a provisional claim.
 
 CP-REQ-066 — Provisional Recovery Restrictions
+
 Users shall not be allowed to directly alter system-created Offset Recovery transactions on a provisional claim.
 
 CP-REQ-067 — Claim Conversion
@@ -530,35 +641,61 @@ Transaction relationships and references remain intact.
 The movement is recorded for audit purposes.
 
 8. Assumptions
+
 The fictional project uses the following assumptions:
 
 The Corporate Funding Account is configured before testing begins.
+
 Qualifying transaction codes and recovery-code mappings are available.
+
 The fictional recovery organization is active.
+
 Authorized test users are available for each role.
+
 Standard and provisional claims are available in the QA environment.
+
 Payment processing services are available during execution.
+
 Required approval and hold-release roles are configured.
+
 All test data will be synthetic.
+
 No real financial accounts, customers, claimants, or payment information will be used.
+
 Changes to scope will be reviewed before the test artifacts are updated.
+
 9. Out of Scope
+
 The following items are outside the scope of this fictional portfolio project:
 
 Production bank connectivity
+
 Real electronic funds transfer
+
 Real checks or vouchers
+
 Real customer or claimant information
+
 Financial reporting and business-intelligence reports
+
 General ledger reconciliation
+
 Tax reporting
+
 Regulatory filing
+
 Actual email delivery
+
 Production deployment
+
 Performance and load testing
+
 Mobile application testing
+
 Accessibility certification
+
 Disaster recovery testing
+
 Third-party banking certification
 
 10. Requirements Summary
