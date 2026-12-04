@@ -14,15 +14,25 @@ The primary objective of this project is to demonstrate validation of data and b
 The testing approach verifies that:
 
 Source policy data is received correctly.
+
 Informatica workflows process the source data successfully.
+
 Data transformations are accurate.
+
 Valid policy information reaches the target repository.
+
 Invalid records are handled appropriately.
+
 Policy Search Service requests and responses are accurate.
+
 Incident information flows correctly between applications.
+
 Policy information is revalidated during claim processing.
+
 An incident can be converted successfully into a claim.
+
 Financial transactions can be completed.
+
 The complete claim lifecycle operates successfully.
 
 🏗️ Fictional System Architecture
