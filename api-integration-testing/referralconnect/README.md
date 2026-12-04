@@ -364,41 +364,66 @@ ClaimCore Referral
 
 ClaimCore UI
 
-Expected:
-The referral status displayed in ClaimCore reflects the latest applicable ReferralHub status.
+Expected:The referral status displayed in ClaimCore reflects the latest applicable ReferralHub status.
 
 🛠️ Testing Skills Demonstrated
 
 This project demonstrates:
+
 API Testing
+
 Integration Testing
+
 Request / Response Validation
+
 Data Mapping Validation
+
 Single Sign-On Testing
+
 Bidirectional Integration Testing
+
 Cross-Application Validation
+
 UI / API Reconciliation
+
 Positive Testing
+
 Negative Testing
+
 Error Handling
+
 Regression Testing
+
 End-to-End Testing
+
 Requirements Traceability
+
 Defect Validation
 
 📂 Planned Portfolio Artifacts
 
 The ReferralConnect project will include:
+
 Integration Architecture
+
 Sanitized Business Requirements
+
 API Integration Test Plan
+
 API Test Scenarios
+
 Request / Response Validation
+
 SSO Test Cases
+
 Detailed Integration Test Cases
+
 End-to-End Referral Lifecycle
+
 Test Execution Results
+
 Sample Defects
+
 Requirements Traceability Matrix
 
 🔒 Portfolio Disclaimer
@@ -406,5 +431,6 @@ Requirements Traceability Matrix
 ReferralConnect, IntakeConnect, ClaimCore, ReferralHub, and all integrations shown in this project are fictional or generalized for portfolio demonstration.
 
 All application names, users, claims, incidents, referrals, identifiers, statuses, fields, payloads, endpoints, authentication details, business rules, test data, expected results, and workflows used in this repository are fictional or generalized.
+
 No confidential employer, client, vendor, claimant, production, credential, token, API key, endpoint, or proprietary system information is included.
 
